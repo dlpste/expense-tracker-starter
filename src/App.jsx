@@ -53,6 +53,12 @@ function App() {
     setCategory("food");
   };
 
+  const handleDeleteTransaction = (id) => {
+    if (window.confirm("Are you sure you want to delete this transaction?")) {
+      setTransactions(transactions.filter(t => t.id !== id));
+    }
+  };
+
   return (
     <div className="app">
       <h1>Finance Tracker</h1>
@@ -80,6 +86,7 @@ function App() {
         filterCategory={filterCategory}
         setFilterCategory={setFilterCategory}
         categories={categories}
+        onDelete={handleDeleteTransaction}
       />
     </div>
   );

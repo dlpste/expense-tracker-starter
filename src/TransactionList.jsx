@@ -4,7 +4,8 @@ function TransactionList({
   setFilterType,
   filterCategory,
   setFilterCategory,
-  categories
+  categories,
+  onDelete
 }) {
   return (
     <div className="transactions">
@@ -30,6 +31,7 @@ function TransactionList({
             <th>Description</th>
             <th>Category</th>
             <th>Amount</th>
+            <th>Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -40,6 +42,9 @@ function TransactionList({
               <td>{t.category}</td>
               <td className={t.type === "income" ? "income-amount" : "expense-amount"}>
                 {t.type === "income" ? "+" : "-"}${t.amount}
+              </td>
+              <td>
+                <button onClick={() => onDelete(t.id)}>Delete</button>
               </td>
             </tr>
           ))}
