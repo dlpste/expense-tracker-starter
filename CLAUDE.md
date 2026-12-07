@@ -12,5 +12,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Architecture & Big Picture
 
 - **Stack**: React 19, Vite, ES Modules, CSS.
-- **Structure**: A single-page finance/expense tracker application housed primarily in `src/App.jsx`.
-- **State Management**: Local React `useState` hooks managing transactions list, input fields, and filtering states (`filterType`, `filterCategory`).
+- **Component Structure**:
+  - `App.jsx`: Main container holding application state (`transactions`, inputs, filters).
+  - `Summary.jsx`: Component computing and displaying income, expenses, and balance summaries from transactions.
+  - `TransactionForm.jsx`: Form component for creating new transactions (amounts stored as numbers).
+  - `TransactionList.jsx`: Table and filter controls for viewing transactions.
+- **State Management**: Local React `useState` hooks with transaction amounts stored as numbers.
