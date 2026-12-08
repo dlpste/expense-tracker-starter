@@ -1,14 +1,13 @@
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, Cell } from 'recharts';
 
-const CATEGORY_COLORS = [
-  '#2a78d6', // blue
-  '#eb6834', // orange
-  '#1baf7a', // aqua
-  '#eda100', // yellow
-  '#e87ba4', // magenta
-  '#008300', // green
-  '#6250d6', // violet
-  '#e34948', // red
+const SUNSET_COLORS = [
+  '#f43f5e', // Coral / Rose
+  '#fbbf24', // Amber
+  '#34d399', // Mint
+  '#38bdf8', // Sky
+  '#a78bfa', // Violet
+  '#fb7185', // Bright Pink
+  '#2dd4bf', // Teal
 ];
 
 function SpendingChart({ transactions }) {
@@ -34,16 +33,24 @@ function SpendingChart({ transactions }) {
         <div style={{ width: '100%', height: 280 }}>
           <ResponsiveContainer>
             <BarChart data={data} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e1e0d9" vertical={false} />
-              <XAxis dataKey="name" stroke="#898781" fontSize={12} tickLine={false} />
-              <YAxis stroke="#898781" fontSize={12} tickLine={false} axisLine={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" vertical={false} />
+              <XAxis dataKey="name" stroke="#94a3b8" fontSize={12} tickLine={false} />
+              <YAxis stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
               <Tooltip
                 formatter={(value) => [`$${value}`, 'Amount']}
-                contentStyle={{ background: '#fcfcfb', border: '1px solid #ddd', borderRadius: '4px', fontSize: '13px' }}
+                contentStyle={{
+                  background: '#111827',
+                  border: '1px solid #374151',
+                  borderRadius: '8px',
+                  fontSize: '13px',
+                  color: '#f8fafc',
+                  boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.5)'
+                }}
+                itemStyle={{ color: '#f8fafc' }}
               />
               <Bar dataKey="amount" radius={[4, 4, 0, 0]}>
                 {data.map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={CATEGORY_COLORS[index % CATEGORY_COLORS.length]} />
+                  <Cell key={`cell-${index}`} fill={SUNSET_COLORS[index % SUNSET_COLORS.length]} />
                 ))}
               </Bar>
             </BarChart>
