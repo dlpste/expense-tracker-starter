@@ -1,28 +1,30 @@
+import { useMemo } from 'react';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, Cell } from 'recharts';
 
 const SUNSET_COLORS = [
-  '#f43f5e', // Coral / Rose
-  '#fbbf24', // Amber
-  '#34d399', // Mint
-  '#38bdf8', // Sky
-  '#a78bfa', // Violet
-  '#fb7185', // Bright Pink
-  '#2dd4bf', // Teal
+  '#ea580c', // Terracotta
+  '#d97706', // Amber
+  '#16a34a', // Green
+  '#0284c7', // Sky
+  '#7c3aed', // Violet
+  '#db2777', // Pink
+  '#0d9488', // Teal
 ];
 
 function SpendingChart({ transactions }) {
-  // Filter for expenses and aggregate by category
-  const expenseTransactions = transactions.filter(t => t.type === 'expense');
+  const data = useMemo(() => {
+    const expenseTransactions = transactions.filter(t => t.type === 'expense');
 
-  const categoryTotals = expenseTransactions.reduce((acc, t) => {
-    acc[t.category] = (acc[t.category] || 0) + Number(t.amount);
-    return acc;
-  }, {});
+    const categoryTotals = expenseTransactions.reduce((acc, t) => {
+      acc[t.category] = (acc[t.category] || 0) + t.amount;
+      return acc;
+    }, {});
 
-  const data = Object.keys(categoryTotals).map(category => ({
-    name: category,
-    amount: categoryTotals[category]
-  }));
+    return Object.keys(categoryTotals).map(category => ({
+      name: category.charAt(0).toUpperCase() + category.slice(1),
+      amount: categoryTotals[category]
+    }));
+  }, [transactions]);
 
   return (
     <div className="spending-chart">
@@ -33,20 +35,20 @@ function SpendingChart({ transactions }) {
         <div style={{ width: '100%', height: 280 }}>
           <ResponsiveContainer>
             <BarChart data={data} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" vertical={false} />
-              <XAxis dataKey="name" stroke="#94a3b8" fontSize={12} tickLine={false} />
-              <YAxis stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#e7e5e4" vertical={false} />
+              <XAxis dataKey="name" stroke="#78716c" fontSize={12} tickLine={false} />
+              <YAxis stroke="#78716c" fontSize={12} tickLine={false} axisLine={false} />
               <Tooltip
                 formatter={(value) => [`$${value}`, 'Amount']}
                 contentStyle={{
-                  background: '#111827',
-                  border: '1px solid #374151',
+                  background: '#ffffff',
+                  border: '1px solid #e7e5e4',
                   borderRadius: '8px',
                   fontSize: '13px',
-                  color: '#f8fafc',
-                  boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.5)'
+                  color: '#1c1917',
+                  boxShadow: '0 4px 12px -2px rgb(28 25 23 / 0.08)'
                 }}
-                itemStyle={{ color: '#f8fafc' }}
+                itemStyle={{ color: '#1c1917' }}
               />
               <Bar dataKey="amount" radius={[4, 4, 0, 0]}>
                 {data.map((entry, index) => (
